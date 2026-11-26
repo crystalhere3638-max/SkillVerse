@@ -23,6 +23,7 @@ import '../profile/saved_posts_screen.dart';
 import '../settings/settings_screen.dart';
 import '../auth/login_screen.dart';
 import 'edit_profile_screen.dart';
+import 'profile_tabs.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
