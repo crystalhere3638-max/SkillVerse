@@ -247,6 +247,8 @@ class ProfileScreen extends StatelessWidget {
               child: const Text('Edit profile', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
             ),
           ),
+                    const SizedBox(height: 16),
+          ProfileTabs(uid: profile?.uid ?? ''),
                     /* HIDDEN_START
           _SkillJourneyCard(level: profile?.level ?? 1),
           const SizedBox(height: 22),
