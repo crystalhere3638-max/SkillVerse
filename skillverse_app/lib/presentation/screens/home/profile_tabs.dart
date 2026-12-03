@@ -143,7 +143,7 @@ class _ProfileTabsState extends State<ProfileTabs> {
   List<Widget> _reelsTab(VideoProvider videos) {
     final list = videos.videosByAuthorId(widget.uid);
     if (list.isEmpty) return [_empty('No reels yet')];
-    return [for (final v in list) _reelCard(v)];
+        return [_reelGrid(list)];
   }
 
   List<Widget> _savedTab(PostProvider posts, VideoProvider videos) {
