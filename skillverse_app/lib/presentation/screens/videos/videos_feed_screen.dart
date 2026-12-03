@@ -22,18 +22,25 @@ class _VideosFeedScreenState extends State<VideosFeedScreen> {
     bool _showSearch = false;
 
   @override
-  void initState() {
+    void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = context.read<VideoProvider>();
       provider.init().then((_) {
-        if (mounted && provider.videos.isNotEmpty) {
-          // Register the view for whichever video lands on page 0.
-          provider.setActiveIndex(0);
+        if (!mounted || provider.videos.isEmpty) return;
+        final id = widget.initialVideoId;
+        var start = 0;
+        if (id != null) {
+          final i = provider.filteredVideos.indexWhere((v) => v.id == id);
+          if (i >= 0) start = i;
         }
+        if (start > 0 && _pageController.hasClients) {
+          _pageController.jumpToPage(start);
+        }
+        provider.setActiveIndex(start);
       });
     });
-  }
+    }
 
   @override
   void dispose() {
