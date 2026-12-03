@@ -89,7 +89,51 @@ class _ProfileTabsState extends State<ProfileTabs> {
       ),
     );
   }
+  String _thumbUrl(String url) {
+    if (!url.contains('/video/upload/')) return '';
+    final noQuery = url.split('?').first;
+    final dot = noQuery.lastIndexOf('.');
+    final base = dot > noQuery.lastIndexOf('/') ? noQuery.substring(0, dot) : noQuery;
+    return '${base.replaceFirst('/video/upload/', '/video/upload/so_0,w_300,h_500,c_fill/')}.jpg';
+  }
 
+  Widget _reelTile(VideoPost v) {
+    final thumb = _thumbUrl(v.videoUrl);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Container(color: AppColors.surfaceElevated),
+        if (thumb.isNotEmpty)
+          Image.network(thumb, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox()),
+        Positioned(
+          left: 6,
+          bottom: 6,
+          child: Row(
+            children: [
+              const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 16),
+              Text('${v.views}', style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _reelGrid(List<VideoPost> list) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      itemCount: list.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        mainAxisSpacing: 2,
+        crossAxisSpacing: 2,
+        childAspectRatio: 0.62,
+      ),
+      itemBuilder: (_, i) => _reelTile(list[i]),
+    );
+  }
   List<Widget> _postsTab(PostProvider posts) {
     final list = posts.postsByAuthorId(widget.uid);
     if (list.isEmpty) return [_empty('No posts yet')];
