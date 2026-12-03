@@ -10,7 +10,8 @@ import 'upload_video_screen.dart';
 import 'widgets/video_feed_item.dart';
 
 class VideosFeedScreen extends StatefulWidget {
-  const VideosFeedScreen({super.key});
+    final String? initialVideoId;
+  const VideosFeedScreen({super.key, this.initialVideoId});
 
   @override
   State<VideosFeedScreen> createState() => _VideosFeedScreenState();
