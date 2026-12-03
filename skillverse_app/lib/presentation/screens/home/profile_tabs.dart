@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../data/models/video_post_model.dart';
 import '../../../providers/post_provider.dart';
 import '../../../providers/video_provider.dart';
+import '../videos/videos_feed_screen.dart';
 import '../../widgets/post_card.dart';
 
 class ProfileTabs extends StatefulWidget {
