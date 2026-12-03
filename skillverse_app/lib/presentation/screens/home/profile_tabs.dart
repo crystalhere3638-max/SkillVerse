@@ -17,7 +17,13 @@ class ProfileTabs extends StatefulWidget {
 
 class _ProfileTabsState extends State<ProfileTabs> {
   int _tab = 0;
-
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<VideoProvider>().init();
+    });
+  }
   Widget _tabButton(String label, int index) {
     final selected = _tab == index;
     return Expanded(
