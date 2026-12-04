@@ -138,7 +138,14 @@ class _ProfileTabsState extends State<ProfileTabs> {
         crossAxisSpacing: 2,
         childAspectRatio: 0.62,
       ),
-      itemBuilder: (_, i) => _reelTile(list[i]),
+            itemBuilder: (_, i) => GestureDetector(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => VideosFeedScreen(initialVideoId: list[i].id),
+          ),
+        ),
+        child: _reelTile(list[i]),
+      ),
     );
   }
   List<Widget> _postsTab(PostProvider posts) {
