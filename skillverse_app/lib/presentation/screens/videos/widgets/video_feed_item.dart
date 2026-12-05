@@ -191,12 +191,12 @@ class _VideoFeedItemState extends State<VideoFeedItem> {
             right: 72,
             bottom: 70,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(16, 60, 12, 22),
+                    padding: const EdgeInsets.fromLTRB(16, 24, 12, 22),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black87],
+                                  colors: [Colors.transparent, Colors.black54],
                 ),
               ),
               child: Column(
