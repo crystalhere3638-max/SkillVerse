@@ -188,10 +188,10 @@ class _VideoFeedItemState extends State<VideoFeedItem> {
           // Bottom gradient + caption/author/category.
           Positioned(
             left: 0,
-            right: 72,
-            bottom: 70,
+            right: 0,
+bottom: 0,
             child: Container(
-                    padding: const EdgeInsets.fromLTRB(16, 24, 12, 22),
+                    padding: const EdgeInsets.fromLTRB(16, 24, 84, 92),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
