@@ -33,7 +33,9 @@ class FirestoreVideoService {
     }
     return result;
   }
-
+  Future<void> addView(String id) async {
+    await _db.collection('videos').doc(id).update({'views': FieldValue.increment(1)});
+  }
   Future<void> deleteVideo(String id) async {
     await _db.collection('videos').doc(id).delete();
   }
