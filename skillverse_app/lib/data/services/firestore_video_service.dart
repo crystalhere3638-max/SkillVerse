@@ -27,7 +27,10 @@ class FirestoreVideoService {
           caption: (d['caption'] as String?) ?? '',
           videoUrl: d['videoUrl'] as String,
           source: VideoSource.network,
-          createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+                  createdAt: ts is Timestamp ? ts.toDate() : DateTime.now(),
+        views: (d['views'] as num?)?.toInt() ?? 0,
+        likes: (d['likes'] as num?)?.toInt() ?? 0,
+        shares: (d['shares'] as num?)?.toInt() ?? 0,
         ));
       } catch (_) {}
     }
