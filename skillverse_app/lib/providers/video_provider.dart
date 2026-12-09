@@ -121,9 +121,10 @@ class VideoProvider extends ChangeNotifier {
     ];
     notifyListeners();
     unawaited(_repository.persist(_videos));
+        unawaited(_repository.addRemoteView(videoId));
   }
-
-  /// Publishes a new video: real Storage upload (progress + automatic
+  
+    /// Publishes a new video: real Storage upload (progress + automatic
   /// retry via [StorageUploadService]) followed by a Firestore
   /// metadata write, then added to the local feed — see
   /// [VideoRepository.publishVideo] for the full breakdown of what's
