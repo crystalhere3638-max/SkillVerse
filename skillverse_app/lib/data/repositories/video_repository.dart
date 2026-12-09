@@ -63,7 +63,11 @@ class VideoRepository {
       await _firestoreVideos.deleteVideo(id);
     } catch (_) {}
     }
-
+  Future<void> addRemoteView(String id) async {
+    try {
+      await _firestoreVideos.addView(id);
+    } catch (_) {}
+  }
   /// Uploads the picked video file to Storage — with real progress and
   /// automatic retry (inherited from [StorageUploadService]) — then
   /// records it in Firestore and returns the finished [VideoPost].
