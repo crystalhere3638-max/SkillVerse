@@ -49,7 +49,7 @@ class VideoRepository {
     final merged = <VideoPost>[
       ...remote.map((r) {
         final match = local.where((l) => l.id == r.id);
-        return match.isNotEmpty ? match.first : r;
+                return match.isNotEmpty ? match.first.copyWith(views: r.views) : r;
       }),
       ...local.where((l) => !remoteIds.contains(l.id)),
     ];
