@@ -41,7 +41,7 @@ class PostProvider extends ChangeNotifier {
   bool _hasMore = true;
   int _page = 0;
   String? _error;
-
+  bool _autoRetried = false;
   bool _publishing = false;
   double _uploadProgress = 0;
 
