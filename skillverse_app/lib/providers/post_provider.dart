@@ -96,6 +96,13 @@ class PostProvider extends ChangeNotifier {
     _feedSub = _repository.watchFeed(_repository.currentUid).listen(
       _onFeedUpdate,
       onError: (e) {
+                if (!_autoRetried) {
+          _autoRetried = true;
+          Future.delayed(const Duration(seconds: 2), () {
+            retry();
+          });
+          return;
+        }
         _error = "REAL ERROR: $e";
         _initialLoading = false;
         notifyListeners();
