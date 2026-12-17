@@ -300,6 +300,7 @@ class _Header extends StatelessWidget {
               ),
             ],
           ),
+                    if (false) ...[
           const SizedBox(height: 16),
           Row(
             children: [
@@ -321,6 +322,7 @@ class _Header extends StatelessWidget {
           _XpProgressBar(level: profile?.level ?? 1),
           const SizedBox(height: 12),
           const _TodayMissionAndCompeteRow(),
+                                ],
           if (profile?.mainCategory != null) ...[
             const SizedBox(height: 16),
             Container(
