@@ -26,6 +26,7 @@ import '../journey/skill_journey_screen.dart';
 import '../missions/daily_missions_screen.dart';
 import '../notifications/notifications_screen.dart';
 import '../search/search_screen.dart';
+import '../../widgets/stories_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -89,7 +90,14 @@ class _HomeScreenState extends State<HomeScreen> {
             
           const SliverToBoxAdapter(child: OfflineBanner()),
           SliverToBoxAdapter(
-            child: _Header(username: username, profile: profile),
+                        child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Header(username: username, profile: profile),
+                const SizedBox(height: 14),
+                const StoriesBar(),
+              ],
+            ),
           ),
           SliverToBoxAdapter(
             child: Padding(
