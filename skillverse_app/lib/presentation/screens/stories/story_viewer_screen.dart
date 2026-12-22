@@ -155,7 +155,8 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> with SingleTicker
         },
         onLongPressStart: (_) => _hold(true),
         onLongPressEnd: (_) => _hold(false),
-        child: Stack(
+                child: Stack(
+          fit: StackFit.expand,
           children: [
             Positioned.fill(child: _media(story)),
             Positioned(
