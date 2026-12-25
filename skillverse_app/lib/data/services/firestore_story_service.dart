@@ -63,4 +63,7 @@ class FirestoreStoryService {
       return result;
     });
   }
+    Future<void> deleteStory(String id) async {
+    await _db.collection('stories').doc(id).delete();
+    }
 }
